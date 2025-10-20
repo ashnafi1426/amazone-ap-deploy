@@ -6,8 +6,10 @@ dotenv.config();
 const stripe = require("stripe")(process.env.STRIPE_KEY);
 
 const app = express();
-app.use(cors({ origin: "http://localhost:3000" }));
-
+app.use(cors({
+  origin:["http://localhost:3000","https://amazone-frontend-projects.vercel.app/"],
+  credentials: true,
+}));
 app.use(express.json());
 
 app.get("/", (req, res) => {
