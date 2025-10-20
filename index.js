@@ -7,9 +7,11 @@ const stripe = require("stripe")(process.env.STRIPE_KEY);
 
 const app = express();
 app.use(cors({
-  origin:["http://localhost:3000","https://amazone-frontend-projects.vercel.app/"],
-  credentials: true,
+  origin: ["https://amazone-frontend.vercel.app"],  // your Vercel frontend URL
+  methods: ["GET", "POST"],
+  credentials: true
 }));
+
 app.use(express.json());
 
 app.get("/", (req, res) => {
