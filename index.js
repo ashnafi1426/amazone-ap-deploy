@@ -11,7 +11,6 @@ app.use(cors({
   methods: ["GET", "POST"],
   credentials: true
 }));
-
 app.use(express.json());
 
 app.get("/", (req, res) => {
